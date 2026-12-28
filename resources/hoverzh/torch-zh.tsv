@@ -1,0 +1,148 @@
+# PyTorch 2.10 | short Chinese explanations written for HoverZH
+torch.testing.assert_close	断言 `actual` 与 `expected` 在指定容差内数值接近。对有限实数，允许误差为 `atol + rtol * abs(expected)`。
+torch.tensor	复制输入数据并创建张量，得到没有自动微分历史的叶张量。
+torch.as_tensor	将数据转为张量，在可能的情况下共享存储并保留自动微分历史。
+torch.from_numpy	从 NumPy 数组创建张量，两者共享底层内存。
+torch.zeros	按指定形状创建元素全为 0 的张量。
+torch.ones	按指定形状创建元素全为 1 的张量。
+torch.full	创建指定形状的张量，并用 `fill_value` 填充所有元素。
+torch.empty	按指定形状分配张量，使用前应先写入数据。
+torch.zeros_like	创建与输入形状相同的全零张量，默认沿用输入的数据类型和设备。
+torch.ones_like	创建与输入形状相同的全一张量，默认沿用输入的数据类型和设备。
+torch.empty_like	分配与输入形状相同的张量，使用前应先写入数据。
+torch.full_like	按输入张量的形状创建新张量，并用指定值填充。
+torch.arange	按步长 `step` 从 `start` 开始生成一维序列，终点 `end` 不包含在内。
+torch.linspace	在起点和终点之间生成 `steps` 个等间距的值。多于一个点时包含两端。
+torch.eye	创建二维张量，主对角线为 1，其余元素为 0。
+torch.rand	按指定形状从均匀分布 [0, 1) 中采样。
+torch.randn	按指定形状生成随机张量。对于实数类型，样本服从标准正态分布。
+torch.rand_like	按输入张量的形状从均匀分布 [0, 1) 中采样。
+torch.randn_like	按输入张量的形状生成随机张量。实数样本服从标准正态分布。
+torch.randint	在整数区间 [low, high) 中均匀采样，返回指定形状的张量。
+torch.randperm	返回从 0 到 `n - 1` 的整数的随机排列。
+torch.manual_seed	为所有设备上的 PyTorch 随机数生成器设置种子。
+torch.stack	沿新增维度堆叠一组形状相同的张量。
+torch.cat	沿已有维度拼接张量。除拼接维度外，各维大小通常需要一致。
+torch.concat	沿已有维度拼接张量，与 `torch.cat` 等价。
+torch.chunk	尝试沿指定维度将张量分成若干块，实际块数可能少于请求值。
+torch.split	沿指定维度按每块长度或给定的长度列表拆分张量。
+torch.unbind	移除指定维度，将该维度上的各个切片组成一个元组返回。
+torch.reshape	在元素总数不变的前提下改变张量形状。可能返回视图，也可能复制数据。
+torch.flatten	把从 `start_dim` 到 `end_dim` 的连续维度合并成一维，保持元素顺序。
+torch.squeeze	去掉大小为 1 的维度。指定 `dim` 时只处理指定维度。
+torch.unsqueeze	在 `dim` 指定的位置插入一个大小为 1 的维度。
+torch.permute	按 `dims` 给出的顺序重新排列张量的维度，返回视图。
+torch.transpose	交换 `dim0` 和 `dim1` 两个维度，其余维度顺序保持不变。
+torch.flip	按指定的一个或多个维度反转元素顺序。
+torch.meshgrid	把一组一维坐标向量扩展成网格坐标张量，维度顺序由 `indexing` 决定。
+torch.repeat_interleave	根据 `repeats` 重复元素。未指定 `dim` 时先将输入展平。
+torch.matmul	计算两个张量的矩阵乘积，支持向量、矩阵和批量矩阵的广播运算。
+torch.mm	计算两个二维矩阵的乘积，不对批次维做广播。
+torch.bmm	对两个三维张量按批次执行矩阵乘法，批次大小必须相同。
+torch.dot	计算两个等长一维张量的点积。
+torch.einsum	按爱因斯坦求和表达式对输入张量执行乘积、求和和维度重排。
+torch.add	逐元素计算 `input + alpha * other`，支持广播。
+torch.mul	逐元素相乘，支持广播。
+torch.div	逐元素做除法，可用 `rounding_mode` 指定取整方式。
+torch.pow	逐元素计算输入的指定次幂。
+torch.abs	逐元素取绝对值。复数输入返回模长。
+torch.exp	逐元素计算以自然常数 e 为底的指数。
+torch.log	逐元素计算自然对数。
+torch.sqrt	逐元素计算平方根。
+torch.sum	对所有元素或指定维度求和。设置 `keepdim=True` 可保留被归约的维度。
+torch.mean	计算所有元素或指定维度上的算术平均值。
+torch.std	计算所有元素或指定维度上的标准差，`correction` 控制自由度修正。
+torch.var	计算所有元素或指定维度上的方差。
+torch.max	不指定维度时返回最大值。指定单个维度时可返回该维的最大值及其索引。
+torch.min	不指定维度时返回最小值。指定单个维度时可返回该维的最小值及其索引。
+torch.amax	返回指定维度上的最大值，支持同时沿多个维度归约。
+torch.amin	返回指定维度上的最小值，支持同时沿多个维度归约。
+torch.argmax	返回最大值的索引。未指定 `dim` 时按展平后的顺序计算。
+torch.argmin	返回最小值的索引。未指定 `dim` 时按展平后的顺序计算。
+torch.topk	沿指定维度返回前 `k` 个值及其索引。默认取最大的值。
+torch.sort	沿指定维度排序，返回排好序的值以及它们在原张量中的索引。
+torch.argsort	返回沿指定维度对张量排序所需的索引。
+torch.where	根据布尔条件逐元素在两个输入间选择。仅传条件时返回满足条件的位置索引。
+torch.nonzero	返回输入中非零元素的位置。可用 `as_tuple` 选择索引的组织形式。
+torch.gather	沿指定维度按索引张量收集元素，输出形状与 `index` 相同。
+torch.index_select	使用一维索引向量沿指定维度选取切片。
+torch.masked_select	按布尔掩码选出元素，返回一维张量。
+torch.clamp	逐元素限制数值范围，可分别指定下界 `min` 和上界 `max`。
+torch.allclose	检查两个张量的对应元素是否都在指定容差内接近，返回布尔值。
+torch.isclose	逐元素判断两个输入是否在给定容差内接近，返回布尔张量。
+torch.equal	判断两个张量的形状和元素值是否相等，数据类型可以不同。
+torch.isnan	逐元素判断是否为 NaN，返回布尔张量。
+torch.isfinite	逐元素判断是否为有限值，排除无穷值和 NaN。
+torch.all	判断全部元素或指定维度上的元素是否都为真。
+torch.any	判断全部元素或指定维度上的元素中是否至少有一个为真。
+torch.sigmoid	逐元素计算 Sigmoid 函数，将实数映射到 0 和 1 之间。
+torch.softmax	沿指定维度进行指数归一化，使该维度上的权重之和为 1。
+torch.relu	逐元素计算 `max(0, input)`。
+torch.save	将对象序列化到指定文件，常用于保存模型参数。
+torch.load	从文件反序列化已保存的对象。可通过 `map_location` 指定张量加载到的设备。
+torch.no_grad	临时关闭梯度记录，常用于推理。不会自动切换模型的训练或评估模式。
+torch.inference_mode	进入推理模式，进一步减少梯度和视图跟踪开销。退出后使用推理张量有额外限制。
+torch.cuda.is_available	检查当前环境中 CUDA 是否可用，返回布尔值。
+torch.autograd.grad	计算指定输出对给定输入的梯度并返回结果，不累加到输入的 `grad` 属性。
+torch.linalg.norm	计算向量或矩阵的范数，范数类型和维度由 `ord` 与 `dim` 控制。
+torch.Tensor.view	用指定形状查看同一份数据。形状变化必须与原张量的步幅兼容。另有按数据类型重解释的重载。
+torch.Tensor.to	将张量转换到指定设备或数据类型。若已经匹配且未要求复制，可直接返回原张量。
+torch.Tensor.size	返回张量的形状。传入 `dim` 时只返回该维的大小。
+torch.Tensor.dim	返回张量的维度数。
+torch.Tensor.numel	返回张量的元素总数。
+torch.Tensor.item	把只含一个元素的张量转换成 Python 数值。此操作不可微。
+torch.Tensor.tolist	将张量转换成嵌套的 Python 列表或标量，必要时先移到 CPU。
+torch.Tensor.numpy	将张量转换为 NumPy 数组。满足条件时数组与原张量共享内存。
+torch.Tensor.detach	返回与当前计算图分离的张量，仍与原张量共享存储。
+torch.Tensor.clone	复制张量数据并保留自动微分关系。
+torch.Tensor.contiguous	返回符合指定内存格式的连续张量。已有所需布局时可直接返回原张量。
+torch.Tensor.backward	对当前张量求反向传播梯度，结果累加到相应叶张量的 `grad` 属性。
+torch.Tensor.expand	通过视图扩展大小为 1 的维度，不为重复元素分配新存储。
+torch.Tensor.repeat	沿各维重复张量数据，返回包含实际副本的新张量。
+torch.Tensor.cpu	将张量移到 CPU。若已经在 CPU 上且内存格式匹配，可以直接返回原张量。
+torch.Tensor.cuda	将张量移至指定的 CUDA 设备。
+torch.Tensor.float	将张量转换为 32 位浮点类型。
+torch.Tensor.long	将张量转换为 64 位整数类型。
+torch.Tensor.requires_grad_	原地修改张量的梯度跟踪标志，返回该张量。
+torch.Tensor.masked_fill	把掩码为真的位置替换成给定值，返回新张量。
+torch.Tensor.argmax	返回最大元素的索引，可指定计算维度。
+torch.Tensor.max	返回最大值。沿指定维度归约时，还返回对应的索引。
+torch.Tensor.min	返回最小值。沿指定维度归约时，还返回对应的索引。
+torch.Tensor.norm	计算张量范数，可指定范数的阶数和归约维度。
+torch.nn.Module	神经网络模块的基类，负责管理参数、子模块和状态。子类通常实现 `forward`。
+torch.nn.Module.train	设置模块及其子模块的训练模式，影响 Dropout、BatchNorm 等层。
+torch.nn.Module.eval	将模块及其子模块切换到评估模式。该操作本身不会关闭梯度记录。
+torch.nn.Module.parameters	返回模块参数的迭代器，通常传给优化器。
+torch.nn.Module.state_dict	返回模块状态字典，包含参数以及需要持久保存的缓冲区。
+torch.nn.Module.load_state_dict	把状态字典中的参数和缓冲区载入当前模块及其子模块。
+torch.nn.Linear	对输入最后一维执行线性变换 `y = xAᵀ + b`，保留前面的批次维度。
+torch.nn.Conv2d	对多通道输入执行二维卷积。批量输入通常按 `N, C, H, W` 排列。
+torch.nn.BatchNorm2d	对四维输入的各通道执行批量归一化，常用于卷积特征图。
+torch.nn.LayerNorm	沿输入末尾由 `normalized_shape` 指定的维度执行层归一化。
+torch.nn.ReLU	逐元素将负值置零，保留非负值。
+torch.nn.GELU	将输入乘以标准正态分布在该位置的累积分布函数值，支持近似计算。
+torch.nn.Dropout	训练时以概率 `p` 随机将输入元素置零并缩放其余元素，评估时直接返回输入。
+torch.nn.Sequential	按加入顺序串联多个模块，前一层输出作为下一层输入。
+torch.nn.MaxPool2d	在二维滑动窗口内取最大值，实现特征图下采样。
+torch.nn.AdaptiveAvgPool2d	对二维特征图做自适应平均池化，使输出空间尺寸符合指定值。
+torch.nn.Embedding	使用整数索引从可学习的嵌入矩阵中查找向量。
+torch.nn.MultiheadAttention	让多个注意力头在不同表示子空间中计算注意力并合并结果。
+torch.nn.CrossEntropyLoss	根据未归一化分类分数和目标类别索引或概率分布计算交叉熵损失。
+torch.nn.MSELoss	按对应元素的差值平方计算均方误差损失，归约方式由 `reduction` 控制。
+torch.nn.functional.softmax	沿 `dim` 指定的维度计算 Softmax，使该维度上的输出之和为 1。
+torch.nn.functional.log_softmax	以数值稳定的方式计算 Softmax 的对数。
+torch.nn.functional.normalize	沿指定维度用向量的 p 范数归一化，分母至少为 `eps`。
+torch.nn.functional.cosine_similarity	沿指定维度计算两个输入的余弦相似度，并去掉该维度。
+torch.nn.functional.interpolate	按目标尺寸或缩放因子对输入做上采样或下采样，插值方式由 `mode` 决定。
+torch.nn.functional.pad	按给定顺序对输入边界填充，填充参数从最后一维开始指定。
+torch.nn.functional.one_hot	将整数类别索引转换为独热编码，在末尾增加类别维度。
+torch.nn.functional.cross_entropy	根据未归一化的预测分数与目标标签计算交叉熵损失。
+torch.nn.functional.mse_loss	计算预测值和目标值之差的平方，并按指定方式归约。
+torch.nn.functional.relu	逐元素将负值替换为零，可选择原地计算。
+torch.nn.functional.scaled_dot_product_attention	计算查询和键的缩放点积，经掩码及 Softmax 等处理后对值加权求和。
+torch.optim.Adam	使用梯度的一阶与二阶矩估计自适应调整各参数的更新步长。
+torch.optim.AdamW	使用 Adam 更新参数，并将权重衰减与梯度更新解耦。
+torch.optim.SGD	使用随机梯度下降更新参数，可配置动量和权重衰减。
+torch.optim.Optimizer.zero_grad	重置所优化参数的梯度，可选择将梯度设为 `None`。
+torch.utils.data.Dataset	按索引访问样本的数据集基类，子类通常实现 `__getitem__` 和 `__len__`。
+torch.utils.data.DataLoader	将数据集与采样策略组合成可迭代的数据加载器，支持批处理和多进程加载。

@@ -1,0 +1,18 @@
+<idea-plugin>
+  <id>local.hoverzh.python</id>
+  <name>Hover 中文文档</name>
+  <vendor>HoverZH</vendor>
+  <version>1.1.1</version>
+  <idea-version since-build="261" until-build="261.*"/>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.python</depends>
+  <description><![CDATA[
+    <p>在 Python 的快速文档中自动添加简体中文译文。保留原始签名、链接和示例。</p>
+    <p>内置 PyTorch 中文速览。其余英文段落由本机 Ollama 的 qwen3:4b 翻译，译文缓存在本地 SQLite 中。可在设置里关闭模型和持久化缓存。</p>
+  ]]></description>
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationConfigurable parentId="tools" id="local.hoverzh.settings" displayName="Hover 中文文档" instance="local.hoverzh.HoverSettings"/>
+    <platform.backend.documentation.psiTargetProvider implementation="local.hoverzh.PythonDocs"/>
+    <documentation.linkHandler implementation="local.hoverzh.PythonDocs$Links"/>
+  </extensions>
+</idea-plugin>

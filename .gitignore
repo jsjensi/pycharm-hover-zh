@@ -1,0 +1,11 @@
+/build/
+/dist/
+/.idea/
+*.iml
+*.sqlite*
+*.db
+*.log
+.env
+.env.*
+*.class
+__pycache__/
